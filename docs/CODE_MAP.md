@@ -11,7 +11,7 @@ Every file, class, method and function in this project: what it does, and why it
 |---|---|---|
 | [models.py](../src/nextword/models.py) | Three ways to predict the next word by counting. | nothing else here |
 | [evaluate.py](../src/nextword/evaluate.py) | Measures how surprised each model is by new text. | [models.py](#modelspy) |
-| [plots.py](../src/nextword/plots.py) | Draws the two charts. | nothing else here |
+| [plots.py](../src/nextword/plots.py) | Draws the pictures. | nothing else here |
 | [download.py](../download.py) | Fetches the public data this project uses. | nothing else here |
 
 ## models.py
@@ -56,19 +56,21 @@ Three separate parts of WikiText-2 are used: one to count, one to choose the set
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`load()`](../src/nextword/evaluate.py#L17) | Reads WikiText-2 and cuts it into sentences<br>*Takes* `split` | The same text is used for every model | `main` |
-| [`perplexity()`](../src/nextword/evaluate.py#L23) | Turns the average surprise into one number<br>*Takes* `model`, `sentences` | Lower is better, and it can be compared between models | `main` |
-| [`main()`](../src/nextword/evaluate.py#L28) | Trains and scores every model at four context lengths | Produces the numbers in the README | you, from the command line |
+| [`load()`](../src/nextword/evaluate.py#L18) | Reads WikiText-2 and cuts it into sentences<br>*Takes* `split` | The same text is used for every model | `main` |
+| [`perplexity()`](../src/nextword/evaluate.py#L24) | Turns the average surprise into one number<br>*Takes* `model`, `sentences` | Lower is better, and it can be compared between models | `main` |
+| [`words_before()`](../src/nextword/evaluate.py#L29) | Counts which words come right before a given word<br>*Takes* `sentences`, `word`, `top=12` | Shows that two equally common words can be used very differently | `main` |
+| [`main()`](../src/nextword/evaluate.py#L35) | Trains and scores every model at four context lengths | Produces the numbers in the README | you, from the command line |
 
 ## plots.py
 
-Draws the two charts.
+Draws the pictures.
 
 All pictures are drawn from `results/metrics.json`, so they can be changed without counting everything again.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`main()`](../src/nextword/plots.py#L14) | Draws perplexity by context length, how one chance is built up, and how many sequences were seen before | Produces the pictures in the README | you, from the command line |
+| [`before()`](../src/nextword/plots.py#L14) | Draws these words as pieces of a bar<br>*Takes* `use`, `path` | Makes the idea behind Kneser-Ney visible | `main` |
+| [`main()`](../src/nextword/plots.py#L37) | Draws perplexity by context length, how one chance is built up, and how many sequences were seen before | Produces the pictures in the README | you, from the command line |
 
 ## download.py
 

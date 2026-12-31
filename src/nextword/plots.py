@@ -11,8 +11,32 @@ BLUE, ORANGE, GREEN, GREY = "#2563a8", "#c2571a", "#2e7d4f", "#8a8a8a"
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font.size": 10, "figure.dpi": 150})
 
 
+def before(use, path):
+    """Two bars of the same length, cut into one piece for each word that came before."""
+    fig, ax = plt.subplots(figsize=(10.4, 3.3))
+    for y, (word, u) in zip((1, 0), use.items()):
+        left = 0
+        for n, (w, count) in enumerate(u["words_before"]):
+            ax.barh(y, count, left=left, height=0.46, color=BLUE if n % 2 == 0 else "#5b8fc7", edgecolor="white", lw=0.8)
+            if count >= 23:
+                ax.text(left + count / 2, y, w if len(w) < 5 or count > 300 else w[:7], ha="center", va="center", color="white", fontsize=14 if count > 300 else 9, rotation=0 if count > 300 else 90)
+            left += count
+        rest = u["times_seen"] - left
+        others = u["different_words_before"] - len(u["words_before"])
+        if others > 0:
+            ax.barh(y, rest, left=left, height=0.46, color="#dbe4ee", hatch="||||", edgecolor="white", lw=0)
+            ax.text(left + rest / 2, y, f"{others} other words", ha="center", va="center", fontsize=12, bbox={"facecolor": "#dbe4ee", "edgecolor": "none", "pad": 3})
+        ax.text(0, y + 0.36, f"before “{word}”: {u['different_words_before']} different words", fontsize=12)
+    ax.set(xlim=(0, 783), ylim=(-0.35, 1.62), xlabel="Times seen in the training text")
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path)
+
+
 def main():
     m = json.loads(Path("results/metrics.json").read_text(encoding="utf-8"))
+    before(m["same_count_different_use"], "images/before.png")
     fig, ax = plt.subplots(figsize=(7.5, 4))
     orders = [int(o) for o in m["perplexity"]]
     for name, colour, up in (("add one", GREY, -3), ("add a little", ORANGE, -3), ("interpolated", GREEN, 3), ("Kneser-Ney", BLUE, -9)):

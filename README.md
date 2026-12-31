@@ -54,6 +54,10 @@ This is the clever one. These two words appear **exactly as often** in the train
 | States | 783 | **6** | 0.038% | 0.001% |
 | received | 783 | **288** | 0.038% | 0.047% |
 
+Here are the words that came before them. Both bars stand for 783 sightings, and each piece is a different word:
+
+![The words before States and received](images/before.png)
+
 If you have no idea what comes next, which is the better guess? *States* almost always follows *United*. Anywhere else it is a poor bet. *Received* turns up after all sorts of words.
 
 So when Kneser-Ney has to fall back on a shorter context, it does not ask "how common is this word?". It asks **"after how many different words does it appear?"**. That makes *received* 50 times more likely than *States*, until the word *United* appears:
@@ -154,7 +158,7 @@ Models that learn from much longer context do far better. I build one in [buildi
 
 ![Every file and function](docs/code-map.png)
 
-**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 26 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
+**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 28 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
 
 ## Run it
 

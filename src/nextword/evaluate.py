@@ -5,6 +5,7 @@ A perplexity of 100 means the model is as unsure as if it were choosing between 
 import json
 import math
 import os
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +24,12 @@ def load(split):
 def perplexity(model, sentences):
     logs = [math.log(model.prob(s[:i], w)) for s in sentences for i, w in enumerate(s)]
     return math.exp(-sum(logs) / len(logs))
+
+
+def words_before(sentences, word, top=12):
+    """Which words come right before this one? The most common ones, with their counts."""
+    found = Counter(a for s in sentences for a, b in zip([START] + s, s) if b == word)
+    return found.most_common(top)
 
 
 def main():
@@ -51,7 +58,8 @@ def main():
     # Two words that are exactly as common as each other, but used very differently.
     report["same_count_different_use"] = {
         w: {"times_seen": counts.next[0][()][w], "different_words_before": kn.tables[0][()][w],
-            "plain_probability": counts.next[0][()][w] / counts.total[0][()], "kneser_ney_probability": kn.levels([], w)[1]}
+            "plain_probability": counts.next[0][()][w] / counts.total[0][()], "kneser_ney_probability": kn.levels([], w)[1],
+            "words_before": words_before(train, w)}
         for w in ("States", "received")}
     united = "in the United".split()
     report["in the United ..."] = {

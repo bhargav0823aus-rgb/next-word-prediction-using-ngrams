@@ -115,13 +115,89 @@
       "times_seen": 783,
       "different_words_before": 6,
       "plain_probability": 0.00037574915888334836,
-      "kneser_ney_probability": 9.387834526857983e-06
+      "kneser_ney_probability": 9.387834526857983e-06,
+      "words_before": [
+        [
+          "United",
+          776
+        ],
+        [
+          "Papal",
+          3
+        ],
+        [
+          "Confederate",
+          1
+        ],
+        [
+          "American",
+          1
+        ],
+        [
+          "Two",
+          1
+        ],
+        [
+          "Baltic",
+          1
+        ]
+      ]
     },
     "received": {
       "times_seen": 783,
       "different_words_before": 288,
       "plain_probability": 0.00037574915888334836,
-      "kneser_ney_probability": 0.00047115907109127996
+      "kneser_ney_probability": 0.00047115907109127996,
+      "words_before": [
+        [
+          "and",
+          53
+        ],
+        [
+          "well",
+          40
+        ],
+        [
+          "has",
+          34
+        ],
+        [
+          "he",
+          33
+        ],
+        [
+          "\"",
+          31
+        ],
+        [
+          "also",
+          27
+        ],
+        [
+          "episode",
+          23
+        ],
+        [
+          "had",
+          19
+        ],
+        [
+          "It",
+          19
+        ],
+        [
+          "He",
+          17
+        ],
+        [
+          ",",
+          17
+        ],
+        [
+          "film",
+          12
+        ]
+      ]
     }
   },
   "in the United ...": {

@@ -1,0 +1,155 @@
+{
+  "train_words": 2083837,
+  "test_words": 245209,
+  "vocabulary": 32996,
+  "unknown_in_test": 0.0614,
+  "perplexity": {
+    "1": {
+      "add one": 861.9,
+      "add a little": 859.3,
+      "interpolated": 859.6,
+      "best small amount": 0.001
+    },
+    "2": {
+      "add one": 1644.3,
+      "add a little": 429.5,
+      "interpolated": 271.4,
+      "Kneser-Ney": 237.0,
+      "best small amount": 0.001
+    },
+    "3": {
+      "add one": 10316.5,
+      "add a little": 2216.2,
+      "interpolated": 241.3,
+      "Kneser-Ney": 203.9,
+      "best small amount": 0.001
+    },
+    "4": {
+      "add one": 19528.4,
+      "add a little": 8822.3,
+      "interpolated": 238.2,
+      "Kneser-Ney": 200.1,
+      "best small amount": 0.001
+    }
+  },
+  "test_sequences_seen_in_training": {
+    "1 words": 1.0,
+    "2 words": 0.798,
+    "3 words": 0.435,
+    "4 words": 0.204
+  },
+  "samples": {
+    "2": [
+      "The pews , was built , who enjoyed the couple had faced by the Browns with the breaking Sebastian Bach @-@ Prince Edward Cox in and a simple accident would",
+      "The most vicious supporters in March 1940 .",
+      "The Atlanta community ."
+    ],
+    "4": [
+      "The Cambridge crew weighed an average of 173 rushing yards per game , while Virginia Tech averaged 358 yards .",
+      "The next match , making 57 .",
+      "The complement is about 95 , including officers and sailors ."
+    ]
+  },
+  "next_words": {
+    "in the United": [
+      [
+        "States",
+        0.786
+      ],
+      [
+        "Kingdom",
+        0.21
+      ],
+      [
+        "Nations",
+        0.003
+      ]
+    ],
+    "at the end of the": [
+      [
+        "war",
+        0.084
+      ],
+      [
+        "season",
+        0.074
+      ],
+      [
+        "year",
+        0.037
+      ],
+      [
+        "19th",
+        0.033
+      ],
+      [
+        "first",
+        0.031
+      ]
+    ],
+    "he was born in": [
+      [
+        "the",
+        0.124
+      ],
+      [
+        "a",
+        0.031
+      ],
+      [
+        "Galveston",
+        0.026
+      ],
+      [
+        "Lock",
+        0.026
+      ],
+      [
+        "New",
+        0.014
+      ]
+    ]
+  },
+  "same_count_different_use": {
+    "States": {
+      "times_seen": 783,
+      "different_words_before": 6,
+      "plain_probability": 0.00037574915888334836,
+      "kneser_ney_probability": 9.387834526857983e-06
+    },
+    "received": {
+      "times_seen": 783,
+      "different_words_before": 288,
+      "plain_probability": 0.00037574915888334836,
+      "kneser_ney_probability": 0.00047115907109127996
+    }
+  },
+  "in the United ...": {
+    "times_seen": 345,
+    "followed_by_States": 270,
+    "add_one": 0.008128130529978106,
+    "kneser_ney_by_level": {
+      "States": [
+        3.030670384289005e-05,
+        9.387834526857983e-06,
+        0.24058967059875055,
+        0.5825292496154982,
+        0.7855899705824736
+      ],
+      "Kingdom": [
+        3.030670384289005e-05,
+        7.488730070620862e-05,
+        0.04060657045326709,
+        0.17919380970209822,
+        0.2096143843119512
+      ],
+      "received": [
+        3.030670384289005e-05,
+        0.00047115907109127996,
+        0.00012156617786465923,
+        1.647228158560775e-05,
+        2.0261182454098876e-07
+      ]
+    }
+  }
+}

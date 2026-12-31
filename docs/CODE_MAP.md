@@ -40,7 +40,7 @@ Three ways to predict the next word by counting.
 | [`class KneserNey`](../src/nextword/models.py#L106) | Asks after how many different words a word appears, not how often | The best of the three | `main` in evaluate.py |
 | [`.__init__()`](../src/nextword/models.py#L114) | Builds the "how many different" tables and works out the discounts | All the preparation, done once | runs when you create one |
 | [`.levels()`](../src/nextword/models.py#L137) | Gives the chance after each step from no context to the longest | Shows how the answer is built up | `.prob()` |
-| [`.prob()`](../src/nextword/models.py#L151) | Returns the final step | Called for every word when scoring | `Model.likely_next()` |
+| [`.prob()`](../src/nextword/models.py#L151) | Returns the last number from levels, which uses the longest context | Called for every word when a text is scored | `Model.likely_next()` |
 | [`seeded()`](../src/nextword/models.py#L155) | Makes a random number source with a fixed start | The example sentences come out the same every time | `main` in evaluate.py |
 
 ## evaluate.py

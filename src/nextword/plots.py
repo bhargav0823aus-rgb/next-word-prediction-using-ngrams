@@ -37,6 +37,17 @@ def main():
     fig.tight_layout()
     fig.savefig("results/levels.png")
 
+    seen = list(m["test_sequences_seen_in_training"].values())
+    fig, ax = plt.subplots(figsize=(7.5, 2.9))
+    ax.barh(range(4), [100] * 4, color="#eeeeee", height=0.62)
+    bars = ax.barh(range(4), [100 * v for v in seen], color=BLUE, height=0.62)
+    ax.bar_label(bars, [f"{v:.0%} seen before" for v in seen], label_type="center", color="white")
+    ax.set_yticks(range(4), ["1 word", "2 words in a row", "3 words in a row", "4 words in a row"])
+    ax.invert_yaxis()
+    ax.set(xlabel="Share of the test text (%)", title="The longer the sequence, the more often it is completely new", xlim=(0, 100))
+    fig.tight_layout()
+    fig.savefig("results/seen.png")
+
 
 if __name__ == "__main__":
     main()

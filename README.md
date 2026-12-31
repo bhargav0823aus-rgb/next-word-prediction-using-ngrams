@@ -6,6 +6,29 @@ Counting is easy. The hard part is deciding what to do about word sequences you 
 
 ![How Kneser-Ney blends long and short context](images/how-it-works.png)
 
+![How many sequences of the test text were seen in training](results/seen.png)
+
+## Where this is used
+
+Guessing the next word sounds like a party game, but a lot of language technology is built on it:
+
+- **Phone keyboards** suggest the next word.
+- **Speech recognition** used n-gram models for decades. "Recognise speech" and "wreck a nice beach" sound almost the same, and the model knows which one people say.
+- **Large language models** do exactly the same job. They also predict what comes next, one piece at a time. What has changed is how they do it.
+- **Cleaning web text** is a modern use of the old method. A page that surprises a simple model very much is often not proper text at all, so it can be left out.
+
+**A little history.** In 1913 the mathematician Andrey Markov counted by hand how vowels and consonants follow each other in a Russian poem. In 1948 C. E. Shannon did something similar for English, and used the counts to write rows of words that almost look like real sentences. Kneser and Ney published their method in 1995, and it stayed the best way to count until neural networks took over.
+
+### The words used on this page
+
+| Term | Meaning |
+|---|---|
+| n-gram | a sequence of *n* words. *in the United* is a 3-gram |
+| Context | the words before the one that is being guessed |
+| Smoothing | giving some chance to things that were never seen |
+| Held-out text | text that was kept aside, so that the model has not learned from it |
+| Perplexity | how unsure the model is, as a number of equally likely choices |
+
 ## Three answers to the same problem
 
 ### 1. Add one: pretend you saw everything once more
@@ -37,6 +60,30 @@ So when Kneser-Ney has to fall back on a shorter context, it does not ask "how c
 
 ![Building up a probability](results/levels.png)
 
+### Kneser-Ney by hand
+
+Suppose this is all the text in the world:
+
+> the cat sat
+> the cat ran
+> the dog sat
+
+What comes after *cat*? In the text it was *sat* once and *ran* once.
+
+1. **Take something off every count.** Here the formula says 0.56. Each count of 1 becomes 0.44, and divided by the 2 sightings of *cat* that is 0.22 each.
+2. **Collect what was taken.** 2 × 0.56 / 2 = 0.56 is now free to give away.
+3. **Share it out by asking the shorter context.** *Sat* has followed two different words (*cat* and *dog*), and *ran* only one. So *sat* gets the larger share, 0.174 against 0.143.
+
+| Next word | From the counts | From the shorter context | Together |
+|---|---|---|---|
+| sat | 0.22 | 0.56 × 0.174 | **0.32** |
+| ran | 0.22 | 0.56 × 0.143 | 0.30 |
+| dog | 0 | 0.56 × 0.143 | 0.08 |
+
+*Cat dog* never appeared, but it still gets a chance. And all the chances add up to exactly 1.
+
+**How much is taken off?** On the real text, a four-word sequence that was seen once loses 0.91 of its count. That sounds brutal, but it is fair: most sequences that were seen once were an accident and will not come back. Sequences that were seen three times or more lose 1.44, which matters much less to them. The formulas only need to know how many sequences appeared exactly once, twice, three and four times.
+
 ## How the code works
 
 [models.py](src/nextword/models.py) has all three models. The heart of Kneser-Ney is a short loop that starts with no context and works up:
@@ -58,6 +105,8 @@ for ctx, followers in counts.next[n + 1].items():
         self.tables[n][ctx[1:]][w] += 1   # count each different context once
 ```
 
+**How are the mixing weights for interpolation found?** The function `tune` reads text that was held out. For every word in it, each of the guesses gets credit for how well it did. The credit becomes the new weight, and the whole thing is repeated 15 times. The guess from **one** word of context ends up with the largest weight, a little under half. Longer contexts are better when they are known, but often they are not.
+
 ## Results
 
 Trained on 2.1 million words from Wikipedia articles (WikiText-2), and tested on 245,000 words from other articles. **Perplexity** measures how unsure the model is. A perplexity of 200 is like choosing between 200 equally likely words.
@@ -74,6 +123,14 @@ Trained on 2.1 million words from Wikipedia articles (WikiText-2), and tested on
 - **"Add one" gets worse the more context you give it.** With four words, it is worse than ignoring context completely.
 - **Kneser-Ney is best at every length.**
 - **Going from three words to four hardly helps** (204 to 200). Longer sequences are too rare to learn from in a text this size.
+
+### What perplexity means
+
+Suppose a model reads four words and gave them these chances before it saw them: 0.1, 0.5, 0.2 and 0.01. Multiplied together, that is 0.0001. The perplexity is the fourth root of 1 / 0.0001, which is **10**. On average, the model was as unsure as if it had to pick one of 10 equally likely words each time.
+
+- Lower is better. A model that is always certain and always right would have a perplexity of 1.
+- One terrible guess costs a lot. A chance of zero would make the perplexity infinite, and that is why smoothing is needed at all.
+- Two models can only be compared if they use the same word list and the same text.
 
 ## Where it goes wrong
 
@@ -108,6 +165,14 @@ python download.py              # 8 MB
 python -m nextword.evaluate     # a few minutes
 python -m nextword.plots
 ```
+
+## Questions you might ask
+
+**Is this how ChatGPT works?** The task is the same: predict what comes next. The method is not. An n-gram model only knows sequences that it has counted, and to it, *cat* and *dog* are two unrelated entries. A neural network learns that they are similar, and it can look back over thousands of words in place of three.
+
+**Why not simply look at ten words?** Because they are nearly always new. My training text has 2.1 million four-word sequences, and 1.7 million of them are different. Longer ones repeat even less, so there would be nothing to count.
+
+**Why do the chances have to add up to 1?** Otherwise a model could cheat by promising every word a high chance. One of the tests adds up all the words for several contexts, and it found a real bug (see above).
 
 ## Limits
 

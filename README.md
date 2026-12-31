@@ -93,6 +93,12 @@ Every few words make sense. But it starts with a rowing crew and ends in America
 
 Models that learn from much longer context do far better. I build one in [building-a-transformer-by-hand](https://github.com/bhargav0823aus-rgb/building-a-transformer-by-hand).
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 26 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash

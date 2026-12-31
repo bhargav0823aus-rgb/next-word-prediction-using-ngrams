@@ -1,4 +1,4 @@
-# Code map: Predict the Next Word
+# Code map: Next-Word Prediction Using N-Grams
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

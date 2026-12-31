@@ -1,4 +1,4 @@
-# Predict the Next Word
+# Next-Word Prediction Using N-Grams
 
 Type *in the United* on a phone and it suggests *States*. The oldest way to do that is to count: read a lot of text and remember what usually comes next. A model that looks at the last few words like this is called an **n-gram model**.
 
@@ -152,7 +152,7 @@ Every few words make sense. But it starts with a rowing crew and ends in America
 
 **A bug that a test caught.** My first interpolation code gave zero to any context it had not seen, so the probabilities did not add up to one. The scores still looked believable. The test that adds up all the probabilities found it.
 
-Models that learn from much longer context do far better. I build one in [building-a-transformer-by-hand](https://github.com/bhargav0823aus-rgb/building-a-transformer-by-hand).
+Models that learn from much longer context do far better. I build one in [transformer-from-scratch](https://github.com/bhargav0823aus-rgb/transformer-from-scratch).
 
 ## Code map
 

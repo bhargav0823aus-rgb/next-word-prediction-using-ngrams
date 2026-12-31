@@ -24,23 +24,23 @@ Three ways to predict the next word by counting.
 | [`make_vocab()`](../src/nextword/models.py#L12) | Keeps the words seen at least three times | Rarer words are too few to learn from | `main` in evaluate.py |
 | [`prepare()`](../src/nextword/models.py#L17) | Replaces rare words with a marker and adds an end mark | The model also has to learn when a sentence ends | `main` in evaluate.py |
 | [`class Counts`](../src/nextword/models.py#L21) | Counts which words follow each context, for contexts of every length | All three models are built from these counts | `main` in evaluate.py |
-| [`.__init__()`](../src/nextword/models.py#L24) | Goes through every sentence once and fills in the tables | The only pass over the training text |  |
+| [`.__init__()`](../src/nextword/models.py#L24) | Goes through every sentence once and fills in the tables | The only pass over the training text | runs when you create one |
 | [`class Model`](../src/nextword/models.py#L34) | What all three models have in common | Writing text works the same way for each of them | `AddOne`, `Interpolated`, `KneserNey` |
-| [`.context()`](../src/nextword/models.py#L35) | Takes the last few words, or start marks if there are too few | The model never looks back further than this |  |
-| [`.write()`](../src/nextword/models.py#L39) | Writes a sentence by picking words at random, weighted by their chance | Lets you see what the model has learned |  |
-| [`.likely_next()`](../src/nextword/models.py#L50) | Lists the most likely next words | Shows the model's guesses, like a phone keyboard |  |
+| [`.context()`](../src/nextword/models.py#L35) | Takes the last few words, or start marks if there are too few | The model never looks back further than this | `.likely_next()`, `AddOne.prob()`, `Interpolated.parts()`, `KneserNey.levels()` |
+| [`.write()`](../src/nextword/models.py#L39) | Writes a sentence by picking words at random, weighted by their chance | Lets you see what the model has learned | any code that has one |
+| [`.likely_next()`](../src/nextword/models.py#L50) | Lists the most likely next words | Shows the model's guesses, like a phone keyboard | `.write()` |
 | [`class AddOne`](../src/nextword/models.py#L60) | Pretends every word was seen a little more often than it was | The simplest fix for unseen sequences, and a poor one | `main` in evaluate.py |
-| [`.__init__()`](../src/nextword/models.py#L63) | Stores the counts and the amount to add | The amount can be 1 or much smaller |  |
-| [`.prob()`](../src/nextword/models.py#L66) | Works out the chance of a word after a context | Called for every word when scoring |  |
+| [`.__init__()`](../src/nextword/models.py#L63) | Stores the counts and the amount to add | The amount can be 1 or much smaller | runs when you create one |
+| [`.prob()`](../src/nextword/models.py#L66) | Works out the chance of a word after a context | Called for every word when scoring | `Model.likely_next()` |
 | [`class Interpolated`](../src/nextword/models.py#L73) | Mixes the guesses from long, short and no context | A better fix: fall back gently | `main` in evaluate.py |
-| [`.__init__()`](../src/nextword/models.py#L76) | Starts with equal weights for every context length | The weights are learned later |  |
-| [`.parts()`](../src/nextword/models.py#L80) | Gives the separate guess from each context length | Both prob and tune need them |  |
-| [`.prob()`](../src/nextword/models.py#L89) | Adds the guesses together, using the weights | Called for every word when scoring |  |
-| [`.tune()`](../src/nextword/models.py#L92) | Learns the weights from held-out text | Gives more weight to the guesses that turn out right |  |
+| [`.__init__()`](../src/nextword/models.py#L76) | Starts with equal weights for every context length | The weights are learned later | runs when you create one |
+| [`.parts()`](../src/nextword/models.py#L80) | Gives the separate guess from each context length | Both prob and tune need them | `.prob()`, `.tune()` |
+| [`.prob()`](../src/nextword/models.py#L89) | Adds the guesses together, using the weights | Called for every word when scoring | `Model.likely_next()` |
+| [`.tune()`](../src/nextword/models.py#L92) | Learns the weights from held-out text | Gives more weight to the guesses that turn out right | any code that has one |
 | [`class KneserNey`](../src/nextword/models.py#L106) | Asks after how many different words a word appears, not how often | The best of the three | `main` in evaluate.py |
-| [`.__init__()`](../src/nextword/models.py#L114) | Builds the "how many different" tables and works out the discounts | All the preparation, done once |  |
-| [`.levels()`](../src/nextword/models.py#L137) | Gives the chance after each step from no context to the longest | Shows how the answer is built up |  |
-| [`.prob()`](../src/nextword/models.py#L151) | Returns the final step | Called for every word when scoring |  |
+| [`.__init__()`](../src/nextword/models.py#L114) | Builds the "how many different" tables and works out the discounts | All the preparation, done once | runs when you create one |
+| [`.levels()`](../src/nextword/models.py#L137) | Gives the chance after each step from no context to the longest | Shows how the answer is built up | `.prob()` |
+| [`.prob()`](../src/nextword/models.py#L151) | Returns the final step | Called for every word when scoring | `Model.likely_next()` |
 | [`seeded()`](../src/nextword/models.py#L155) | Makes a random number source with a fixed start | The example sentences come out the same every time | `main` in evaluate.py |
 
 ## evaluate.py

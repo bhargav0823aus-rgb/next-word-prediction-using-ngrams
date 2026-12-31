@@ -1,5 +1,9 @@
 # Predict the Next Word
 
+<!-- series -->
+*Project 5 of 20 in my NLP from scratch series. Previous: [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling) · next: [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam)*
+<!-- /series -->
+
 Type *in the United* on a phone and it suggests *States*. The oldest way to do that is to count: read a lot of text and remember what usually comes next. A model that looks at the last few words like this is called an **n-gram model**.
 
 Counting is easy. The hard part is deciding what to do about word sequences you have **never seen**. In the test text used here, only 1 in 5 four-word sequences ever appeared in training. A model that calls the other four impossible is useless.
@@ -119,3 +123,44 @@ python -m nextword.plots
 - Kneser and Ney, *Improved Backing-off for M-gram Language Modeling* (1995)
 - Chen and Goodman, *An Empirical Study of Smoothing Techniques for Language Modeling* (1998), for the version with three discounts used here
 - WikiText-2, Merity et al. (2016), CC BY-SA 3.0
+
+<!-- series -->
+## The whole series
+
+<details>
+<summary>All 20 projects</summary>
+
+**Text basics**
+
+1. [Cleaning Messy Text](https://github.com/bhargav0823aus-rgb/cleaning-messy-text): tokeniser, sentence splitter, stemmer
+2. [Three Ways to Split Words](https://github.com/bhargav0823aus-rgb/three-ways-to-split-words): BPE, WordPiece, Unigram
+3. [Build a Search Engine](https://github.com/bhargav0823aus-rgb/build-a-search-engine): inverted index, TF-IDF, BM25
+4. [Fix My Spelling](https://github.com/bhargav0823aus-rgb/fix-my-spelling): edit distance, noisy channel
+5. **Predict the Next Word**: n-grams, Kneser-Ney (you are here)
+
+**Classic machine learning**
+
+6. [Is This Spam?](https://github.com/bhargav0823aus-rgb/is-this-spam): Naive Bayes
+7. [Good Review, Bad Review](https://github.com/bhargav0823aus-rgb/good-review-bad-review): logistic regression
+8. [Name That Word Type](https://github.com/bhargav0823aus-rgb/name-that-word-type): hidden Markov model, Viterbi
+9. [Find the Names](https://github.com/bhargav0823aus-rgb/find-the-names): conditional random field
+10. [How Sentences Fit Together](https://github.com/bhargav0823aus-rgb/how-sentences-fit-together): dependency parser
+11. [What Is This About?](https://github.com/bhargav0823aus-rgb/what-is-this-about): LDA topic model
+12. [The Short Version](https://github.com/bhargav0823aus-rgb/the-short-version): TextRank, ROUGE
+
+**Neural networks**
+
+13. [Tiny Autograd](https://github.com/bhargav0823aus-rgb/tiny-autograd): automatic differentiation
+14. [Networks With Memory](https://github.com/bhargav0823aus-rgb/networks-with-memory): RNN, GRU, LSTM
+15. [Reading With Filters](https://github.com/bhargav0823aus-rgb/reading-with-filters): convolutional network
+16. [Translate With Attention](https://github.com/bhargav0823aus-rgb/translate-with-attention): seq2seq with attention, BLEU
+
+**Modern language models**
+
+17. [BERT in Miniature](https://github.com/bhargav0823aus-rgb/bert-in-miniature): masked language model
+18. [Fine-Tune With Less](https://github.com/bhargav0823aus-rgb/fine-tune-with-less): LoRA
+19. [Choosing the Next Word](https://github.com/bhargav0823aus-rgb/choosing-the-next-word): beam search, top-p, speculative decoding
+20. [Teach by Preference](https://github.com/bhargav0823aus-rgb/teach-by-preference): DPO
+
+</details>
+<!-- /series -->
